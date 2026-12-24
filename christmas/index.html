@@ -12,14 +12,15 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>You're invited: Christmas by the fire</title>
-<meta name="description" content="A cozy Christmas party, with love from all of us, Cindy and Bella included.">
-<meta property="og:title" content="You're invited: Christmas by the fire">
-<meta property="og:description" content="Cocoa, carols and a crackling fire. With love from all of us, Cindy & Bella too.">
+<title>You're invited: Christmas with friends</title>
+<meta name="description" content="Christmas Day with friends: catching up, Secret Santa and lots of relaxing. From all of us.">
+<meta property="og:title" content="You're invited: Christmas with friends">
+<meta property="og:description" content="Friday 25 December, 11 am onwards. Catching up, Secret Santa and lots of relaxing.">
 <meta property="og:image" content="https://sauravsood.com/christmas/og.png">
 <meta property="og:url" content="https://sauravsood.com/christmas/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d1b2e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 12 34h10L8 52h48L42 34h10z' fill='%231f6b45'/%3E%3Crect x='28' y='52' width='8' height='8' fill='%236b3a20'/%3E%3Ccircle cx='32' cy='6' r='5' fill='%23f3c14b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,7 +60,8 @@
     box-shadow:0 3px 8px rgba(0,0,0,.35), inset 0 -3px 6px rgba(0,0,0,.25);transition:opacity .3s, transform .3s}
   .seal svg{width:34px;height:34px}
   .envelope.open .seal{opacity:0;transform:scale(.6)}
-  .envelope.open .env-flap{transform:rotateX(180deg)}
+  .env-back{z-index:0}.env-card{z-index:1}.env-front{z-index:2}
+  .envelope.open .env-flap{transform:rotateX(180deg);z-index:0;transition:transform .55s ease-in, z-index 0s .3s}
   .envelope.open .env-card{transform:translateY(-62%)}
   .tap{font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#cfe0f5;opacity:.85;animation:breathe 2.4s ease-in-out infinite}
   .tap small{display:block;letter-spacing:.06em;text-transform:none;margin-top:6px;opacity:.75;font-size:13px}
@@ -72,8 +74,7 @@
   .window{position:relative;border-radius:22px;padding:12px;background:linear-gradient(#3a2216,#24140c);box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 2px #5b3a25 inset}
   .window::after{content:"";position:absolute;inset:-6px;border-radius:26px;pointer-events:none;box-shadow:0 0 120px 10px rgba(255,150,60,.16);animation:roomglow 3.2s ease-in-out infinite}
   @keyframes roomglow{50%{box-shadow:0 0 140px 18px rgba(255,150,60,.24)}}
-  .tag{font-family:"Great Vibes",cursive;font-size:34px;fill:#fbf3e4;stroke:#5d1420;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
-  @media (max-width:600px){.window{padding:6px;border-radius:14px}.scene{border-radius:10px}.tag{font-size:44px}}
+  @media (max-width:600px){.window{padding:6px;border-radius:14px}.scene{border-radius:10px}}
   .scene{display:block;width:100%;height:auto;border-radius:14px;background:#5d1a24}
   .card{position:relative;margin:22px auto 0;width:min(100%,640px);background:var(--paper);color:var(--ink);border-radius:18px;padding:34px clamp(20px,5vw,44px) 30px;text-align:center;
     box-shadow:0 24px 60px rgba(0,0,0,.45)}
@@ -179,7 +180,7 @@
 
   <div class="window">
   <svg class="scene" viewBox="0 0 1000 680" role="img" aria-labelledby="sceneTitle">
-    <title id="sceneTitle">Our two kids and dogs Cindy and Bella in matching Christmas sweaters, by a crackling fire on a snowy night</title>
+    <title id="sceneTitle">All of us in Christmas sweaters by a crackling fire on a snowy night: the grown-ups, Nomi and Zoyi, and our two dogs</title>
     <defs>
       <pattern id="wallp" width="60" height="60" patternUnits="userSpaceOnUse">
         <rect width="60" height="60" fill="#6d1d29"/>
@@ -214,6 +215,28 @@
         <circle cx="12" cy="5" r="1.6" fill="#f7efe0"/><circle cx="0" cy="5" r="1.6" fill="#f7efe0"/><circle cx="24" cy="5" r="1.6" fill="#f7efe0"/>
         <circle cx="6" cy="29" r="1.6" fill="#f7efe0"/><circle cx="18" cy="29" r="1.6" fill="#f7efe0"/>
         <path d="M6 12.5v3M18 12.5v3" stroke="#b3263a" stroke-width="2"/>
+      </pattern>
+      <pattern id="fairN" width="24" height="34" patternUnits="userSpaceOnUse">
+        <rect width="24" height="34" fill="#1e2a4a"/>
+        <rect y="10" width="24" height="14" fill="#f7efe0"/>
+        <path d="M0 24 6 17 12 24 18 17 24 24" fill="#1e2a4a"/>
+        <circle cx="12" cy="5" r="1.6" fill="#f7efe0"/><circle cx="0" cy="5" r="1.6" fill="#f7efe0"/><circle cx="24" cy="5" r="1.6" fill="#f7efe0"/>
+        <circle cx="6" cy="29" r="1.6" fill="#f7efe0"/><circle cx="18" cy="29" r="1.6" fill="#f7efe0"/>
+        <path d="M6 12.5v3M18 12.5v3" stroke="#b3263a" stroke-width="2"/>
+      </pattern>
+      <pattern id="fairM" width="24" height="34" patternUnits="userSpaceOnUse">
+        <rect width="24" height="34" fill="#6e1a2c"/>
+        <rect y="10" width="24" height="14" fill="#f7efe0"/>
+        <path d="M0 24 6 17 12 24 18 17 24 24" fill="#6e1a2c"/>
+        <circle cx="12" cy="5" r="1.6" fill="#f7efe0"/><circle cx="0" cy="5" r="1.6" fill="#f7efe0"/><circle cx="24" cy="5" r="1.6" fill="#f7efe0"/>
+        <circle cx="6" cy="29" r="1.6" fill="#f7efe0"/><circle cx="18" cy="29" r="1.6" fill="#f7efe0"/>
+        <path d="M6 12.5v3M18 12.5v3" stroke="#1f5a3c" stroke-width="2"/>
+      </pattern>
+      <pattern id="ribN" width="6" height="10" patternUnits="userSpaceOnUse">
+        <rect width="6" height="10" fill="#141d36"/><rect width="3" height="10" fill="#1e2a4a"/>
+      </pattern>
+      <pattern id="ribM" width="6" height="10" patternUnits="userSpaceOnUse">
+        <rect width="6" height="10" fill="#5a1424"/><rect width="3" height="10" fill="#6e1a2c"/>
       </pattern>
       <pattern id="ribR" width="6" height="10" patternUnits="userSpaceOnUse">
         <rect width="6" height="10" fill="#9c1f30"/><rect width="3" height="10" fill="#b3263a"/>
@@ -342,142 +365,154 @@
     <ellipse cx="500" cy="636" rx="384" ry="38" fill="#f1e2c6"/>
     <ellipse cx="500" cy="636" rx="350" ry="30" fill="none" stroke="#b3263a" stroke-width="5" stroke-dasharray="14 10"/>
 
-    <!-- ========== OLDER KID holding BABY ========== -->
-    <g transform="translate(212 380)">
-      <!-- legs (cross-legged) -->
-      <path d="M8 228 Q60 262 120 236 Q150 226 156 244 Q130 270 70 270 Q14 268 4 246Z" fill="#2f3f66"/>
-      <ellipse cx="30" cy="252" rx="18" ry="11" fill="#f6ead2"/>
-      <ellipse cx="146" cy="250" rx="18" ry="11" fill="#f6ead2"/>
-      <g class="breath">
-        <!-- body sweater -->
-        <path d="M30 120 Q80 96 130 120 L146 236 Q80 252 14 236Z" fill="url(#fairR)"/>
-        <rect x="14" y="226" width="132" height="14" rx="5" fill="url(#ribR)"/>
-        <path d="M56 106 Q80 120 104 106 L102 118 Q80 130 58 118Z" fill="url(#ribR)"/>
-        <!-- arms -->
-        <path d="M32 126 Q4 170 36 206 L60 196 Q40 168 52 138Z" fill="url(#fairR)"/>
-        <path d="M128 126 Q156 170 126 206 L102 196 Q120 168 108 138Z" fill="url(#fairR)"/>
-        <!-- head -->
-        <rect x="70" y="88" width="20" height="20" fill="#a86f4b"/>
-        <circle cx="80" cy="62" r="40" fill="#b57a55"/>
-        <path d="M40 64 Q36 20 80 18 Q126 20 120 66 Q112 40 96 36 Q82 50 52 46 Q44 52 40 64Z" fill="#24150f"/>
-        <path d="M40 60 Q34 86 46 98 L48 70Z M120 60 Q126 86 114 98 L112 70Z" fill="#24150f"/>
-        <ellipse cx="58" cy="74" rx="8" ry="5" fill="#e07a6a" opacity=".5"/>
-        <ellipse cx="102" cy="74" rx="8" ry="5" fill="#e07a6a" opacity=".5"/>
-        <path d="M58 64 q6 -6 12 0 M90 64 q6 -6 12 0" fill="none" stroke="#24150f" stroke-width="3" stroke-linecap="round"/>
-        <path d="M70 80 q10 9 20 0" fill="#7a2a20" stroke="#24150f" stroke-width="2.4" stroke-linecap="round"/>
-        <!-- santa hat -->
-        <path d="M44 38 Q62 -10 118 6 Q134 14 128 34 Q100 18 82 22 Q60 26 44 38Z" fill="#b3263a"/>
-        <circle cx="130" cy="36" r="10" fill="#fff"/>
-        <path d="M40 40 Q80 18 120 36" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-        <!-- BABY in lap -->
-        <g transform="translate(80 176)">
-          <ellipse cx="0" cy="22" rx="46" ry="30" fill="url(#fairG)"/>
-          <ellipse cx="0" cy="22" rx="46" ry="30" fill="none" stroke="#174a31" stroke-width="3"/>
-          <circle cx="0" cy="-12" r="26" fill="#c08a64"/>
-          <path d="M-26 -14 Q-26 -44 0 -44 Q26 -44 26 -14 Q14 -22 0 -22 Q-14 -22 -26 -14Z" fill="#1f5a3c"/>
-          <rect x="-27" y="-20" width="54" height="9" rx="4" fill="url(#ribG)"/>
-          <circle cx="0" cy="-48" r="9" fill="#f6ead2"/>
-          <path class="blink" d="M-12 -8 q4 -4 8 0 M4 -8 q4 -4 8 0" fill="none" stroke="#24150f" stroke-width="2.4" stroke-linecap="round"/>
-          <ellipse cx="-14" cy="0" rx="5" ry="3" fill="#e07a6a" opacity=".55"/>
-          <ellipse cx="14" cy="0" rx="5" ry="3" fill="#e07a6a" opacity=".55"/>
-          <path d="M-4 4 q4 4 8 0" fill="none" stroke="#7a2a20" stroke-width="2" stroke-linecap="round"/>
-        </g>
-        <!-- hands over baby -->
-        <ellipse cx="50" cy="200" rx="13" ry="10" fill="#b57a55"/>
-        <ellipse cx="112" cy="200" rx="13" ry="10" fill="#b57a55"/>
-      </g>
-    </g>
-
-    <!-- ========== CINDY (tan, slim, sitting) ========== -->
-    <g transform="translate(700 380)">
-      <!-- tail -->
-      <path class="tail" d="M110 236 Q160 226 168 180" fill="none" stroke="#c98a4b" stroke-width="10" stroke-linecap="round"/>
-      <!-- haunch & body -->
-      <ellipse cx="84" cy="226" rx="46" ry="36" fill="#c98a4b"/>
-      <path d="M36 132 Q30 200 44 246 L96 246 Q110 190 92 128Z" fill="#c98a4b"/>
-      <!-- sweater -->
-      <path d="M32 150 Q60 132 98 146 L104 214 Q68 228 34 214Z" fill="url(#fairG)"/>
-      <rect x="30" y="140" width="72" height="12" rx="5" fill="url(#ribG)" transform="rotate(4 66 146)"/>
-      <rect x="32" y="208" width="72" height="12" rx="5" fill="url(#ribG)"/>
-      <!-- front legs -->
-      <rect x="44" y="210" width="16" height="50" rx="8" fill="#c98a4b"/>
-      <rect x="72" y="210" width="16" height="50" rx="8" fill="#c98a4b"/>
-      <ellipse cx="52" cy="260" rx="12" ry="6" fill="#b97a3d"/>
-      <ellipse cx="80" cy="260" rx="12" ry="6" fill="#b97a3d"/>
-      <!-- neck/head -->
-      <path d="M44 146 Q40 110 54 92 L92 98 Q98 124 94 146Z" fill="#c98a4b"/>
-      <g transform="translate(66 76)">
-        <!-- ears (big, folded tips like her photo) -->
-        <path d="M-22 -18 Q-46 -48 -34 -60 Q-14 -50 -6 -26Z" fill="#b97a3d"/>
-        <path d="M-34 -60 Q-44 -52 -40 -40 L-30 -50Z" fill="#a4692f"/>
-        <path d="M22 -18 Q46 -48 34 -60 Q14 -50 6 -26Z" fill="#b97a3d"/>
-        <path d="M34 -60 Q44 -52 40 -40 L30 -50Z" fill="#a4692f"/>
-        <ellipse cx="0" cy="-6" rx="30" ry="28" fill="#cf9254"/>
-        <!-- long muzzle -->
-        <path d="M-15 2 Q0 36 15 2Z" fill="#cf9254"/>
-        <path d="M-10 10 Q0 32 10 10" fill="#e0ad78"/>
-        <ellipse cx="0" cy="24" rx="7" ry="5" fill="#3b2416"/>
-        <circle class="blink" cx="-12" cy="-6" r="4" fill="#3b2416"/>
-        <circle class="blink" cx="12" cy="-6" r="4" fill="#3b2416"/>
-        <circle cx="-11" cy="-7" r="1.3" fill="#fff"/><circle cx="13" cy="-7" r="1.3" fill="#fff"/>
-        <path d="M-5 31 q5 4 10 0" fill="none" stroke="#3b2416" stroke-width="2" stroke-linecap="round"/>
-        <!-- tiny pompom beanie -->
-        <path d="M-18 -30 Q0 -50 18 -30Z" fill="#b3263a"/>
-        <circle cx="0" cy="-46" r="6" fill="#fff"/>
-      </g>
-      <text class="tag" x="40" y="292" text-anchor="middle">Cindy</text>
-    </g>
-
-    <!-- ========== BELLA (black & tan dachshund) ========== -->
-    <g transform="translate(470 560)">
-      <!-- tail -->
-      <path class="tail2" d="M-10 52 Q-44 40 -52 12" fill="none" stroke="#1f1612" stroke-width="9" stroke-linecap="round"/>
+    <!-- ========== DAD (kneeling) holding the dachshund ========== -->
+    <g class="breath">
       <!-- legs -->
-      <rect x="8" y="66" width="16" height="30" rx="7" fill="#1f1612"/>
-      <rect x="30" y="66" width="16" height="30" rx="7" fill="#1f1612"/>
-      <rect x="132" y="66" width="16" height="30" rx="7" fill="#1f1612"/>
-      <rect x="154" y="66" width="16" height="30" rx="7" fill="#1f1612"/>
-      <ellipse cx="16" cy="96" rx="11" ry="5" fill="#b8763d"/><ellipse cx="38" cy="96" rx="11" ry="5" fill="#b8763d"/>
-      <ellipse cx="140" cy="96" rx="11" ry="5" fill="#b8763d"/><ellipse cx="162" cy="96" rx="11" ry="5" fill="#b8763d"/>
-      <!-- long body -->
-      <rect x="-6" y="22" width="190" height="56" rx="28" fill="#1f1612"/>
-      <!-- sweater -->
-      <path d="M28 22 H160 Q182 50 160 78 H28 Q10 50 28 22Z" fill="url(#fairR)"/>
-      <rect x="22" y="20" width="10" height="60" rx="4" fill="url(#ribR)"/>
-      <rect x="156" y="20" width="10" height="60" rx="4" fill="url(#ribR)"/>
+      <path d="M200 588 Q182 636 172 664 L214 668 Q224 630 238 600Z" fill="#6d7480"/>
+      <ellipse cx="180" cy="668" rx="22" ry="9" fill="#f6f2ea"/>
+      <path d="M236 590 Q292 584 322 606 L314 634 Q278 622 248 624Z" fill="#7a818d"/>
+      <path d="M296 612 L320 610 L326 664 L298 666Z" fill="#7a818d"/>
+      <ellipse cx="314" cy="668" rx="20" ry="8" fill="#f6f2ea"/>
+      <!-- torso -->
+      <path d="M186 472 Q240 448 294 472 L306 604 Q240 620 178 604Z" fill="url(#fairR)"/>
+      <rect x="176" y="594" width="132" height="14" rx="6" fill="url(#ribR)"/>
+      <path d="M222 456 L240 492 L258 456Z" fill="#23262e"/>
+      <path d="M228 466H252M232 476H248" stroke="#5b6070" stroke-width="3"/>
+      <rect x="230" y="440" width="20" height="18" fill="#a8704c"/>
       <!-- head -->
-      <g transform="translate(196 18)">
-        <path d="M-24 30 Q-30 0 -8 -18 L18 -10 Q22 20 8 40Z" fill="#1f1612"/>
-        <ellipse cx="6" cy="-14" rx="24" ry="22" fill="#241914"/>
-        <path d="M18 -14 Q50 -10 56 6 Q54 18 40 16 Q24 14 10 4Z" fill="#241914"/>
-        <path d="M24 4 Q40 16 54 10 Q50 18 38 18 Q26 16 20 8Z" fill="#b8763d"/>
-        <ellipse cx="56" cy="5" rx="7" ry="6" fill="#0d0908"/>
-        <ellipse cx="10" cy="-24" rx="5" ry="3" fill="#b8763d"/>
-        <circle class="blink" cx="12" cy="-16" r="4" fill="#0d0908"/>
-        <circle cx="13" cy="-17" r="1.3" fill="#fff"/>
-        <!-- floppy ear -->
-        <path d="M-8 -26 Q-26 -20 -24 8 Q-20 22 -8 16 Q-2 -4 -8 -26Z" fill="#140e0b"/>
-        <!-- red collar -->
-        <path d="M-18 20 Q0 34 16 22" fill="none" stroke="#d1343f" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="0" cy="32" r="4.5" fill="#f3c14b"/>
+      <circle cx="199" cy="418" r="8" fill="#b57b55"/><circle cx="281" cy="418" r="8" fill="#b57b55"/>
+      <circle cx="240" cy="414" r="42" fill="#c58c63"/>
+      <!-- wavy hair -->
+      <path d="M198 410 Q186 362 232 356 Q290 350 286 408 Q280 386 262 380 Q250 394 228 386 Q210 390 198 410Z" fill="#1c1310"/>
+      <circle cx="214" cy="370" r="14" fill="#1c1310"/><circle cx="238" cy="360" r="15" fill="#1c1310"/><circle cx="262" cy="364" r="14" fill="#1c1310"/><circle cx="278" cy="380" r="10" fill="#1c1310"/>
+      <!-- beard -->
+      <path d="M199 412 Q198 470 240 476 Q282 470 281 412 Q274 436 262 440 Q240 432 218 440 Q206 436 199 412Z" fill="#1c1310"/>
+      <path d="M222 444 Q240 462 258 444Z" fill="#fff"/>
+      <path d="M220 441 Q240 431 260 441 Q240 446 220 441Z" fill="#1c1310"/>
+      <!-- brows, eyes, glasses -->
+      <path d="M212 396 q11 -6 22 0 M246 396 q11 -6 22 0" fill="none" stroke="#1c1310" stroke-width="4" stroke-linecap="round"/>
+      <path class="blink" d="M217 412 q6 -6 12 0 M251 412 q6 -6 12 0" fill="none" stroke="#1c1310" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="223" cy="411" r="12" fill="rgba(255,255,255,.12)" stroke="#3a2a20" stroke-width="2.4"/>
+      <circle cx="257" cy="411" r="12" fill="rgba(255,255,255,.12)" stroke="#3a2a20" stroke-width="2.4"/>
+      <path d="M235 410 q5 -3 10 0" fill="none" stroke="#3a2a20" stroke-width="2.4"/>
+      <ellipse cx="212" cy="428" rx="6" ry="3.5" fill="#e07a6a" opacity=".45"/>
+      <ellipse cx="268" cy="428" rx="6" ry="3.5" fill="#e07a6a" opacity=".45"/>
+      <!-- dachshund in his arms -->
+      <path d="M190 478 Q156 520 178 552 L202 546 Q190 520 206 494Z" fill="url(#fairR)"/>
+      <path d="M292 478 Q306 520 280 548 L262 534 Q280 512 278 490Z" fill="url(#fairR)"/>
+      <g transform="translate(-6 8)">
+        <path class="tail2" d="M282 512 Q300 500 304 482" fill="none" stroke="#1f1612" stroke-width="8" stroke-linecap="round"/>
+        <rect x="168" y="494" width="122" height="48" rx="24" fill="#1f1612"/>
+        <path d="M188 494 H276 Q292 518 276 542 H188 Q176 518 188 494Z" fill="url(#fairN)"/>
+        <rect x="184" y="492" width="9" height="52" rx="4" fill="url(#ribN)"/>
+        <rect x="186" y="538" width="11" height="28" rx="5" fill="#1f1612"/><rect x="204" y="538" width="11" height="28" rx="5" fill="#1f1612"/>
+        <ellipse cx="191" cy="566" rx="8" ry="5" fill="#b8763d"/><ellipse cx="209" cy="566" rx="8" ry="5" fill="#b8763d"/>
+        <ellipse cx="158" cy="494" rx="22" ry="21" fill="#1f1612"/>
+        <path d="M144 490 Q114 492 108 506 Q114 518 132 514 Q146 510 152 502Z" fill="#241914"/>
+        <path d="M114 510 Q128 516 146 506 Q138 520 122 518Z" fill="#b8763d"/>
+        <ellipse cx="109" cy="504" rx="6.5" ry="5.5" fill="#0d0908"/>
+        <ellipse cx="156" cy="478" rx="5" ry="3" fill="#b8763d"/>
+        <circle class="blink" cx="152" cy="487" r="4" fill="#0d0908"/><circle cx="153" cy="486" r="1.3" fill="#fff"/>
+        <path d="M166 478 Q186 482 182 514 Q176 526 164 518 Q170 498 166 478Z" fill="#140e0b"/>
       </g>
-      <text class="tag" x="96" y="116" text-anchor="middle">Bella</text>
+      <!-- arms around the dog -->
+      <ellipse cx="214" cy="550" rx="14" ry="9" fill="#c58c63"/>
+      <ellipse cx="262" cy="550" rx="14" ry="9" fill="#c58c63"/>
+    </g>
+
+    <!-- ========== TODDLER (curly hair, navy sweater) ========== -->
+    <g>
+      <rect x="714" y="598" width="15" height="64" rx="6" fill="#4b5a3c"/>
+      <rect x="734" y="598" width="15" height="64" rx="6" fill="#4b5a3c"/>
+      <ellipse cx="720" cy="668" rx="12" ry="7" fill="#1e2a4a"/><ellipse cx="744" cy="668" rx="12" ry="7" fill="#1e2a4a"/>
+      <path d="M704 520 Q731 506 758 520 L764 606 Q731 616 698 606Z" fill="url(#fairN)"/>
+      <rect x="698" y="596" width="66" height="12" rx="5" fill="url(#ribN)"/>
+      <path d="M754 528 Q772 560 764 592 L750 588 Q756 562 744 542Z" fill="url(#fairN)"/>
+      <ellipse cx="757" cy="594" rx="9" ry="8" fill="#d39a72"/>
+      <rect x="723" y="500" width="16" height="12" fill="#b98060"/>
+      <circle cx="731" cy="480" r="31" fill="#d39a72"/>
+      <g fill="#3a2418">
+        <circle cx="704" cy="470" r="11"/><circle cx="712" cy="454" r="12"/><circle cx="728" cy="447" r="13"/><circle cx="746" cy="450" r="12"/><circle cx="758" cy="464" r="11"/><circle cx="760" cy="480" r="8"/><circle cx="702" cy="486" r="7"/>
+      </g>
+      <g fill="#5a3a28"><circle cx="716" cy="452" r="4"/><circle cx="740" cy="446" r="4"/><circle cx="754" cy="460" r="3.5"/></g>
+      <circle class="blink" cx="720" cy="482" r="4" fill="#24150f"/><circle class="blink" cx="742" cy="482" r="4" fill="#24150f"/>
+      <circle cx="721" cy="480" r="1.4" fill="#fff"/><circle cx="743" cy="480" r="1.4" fill="#fff"/>
+      <ellipse cx="712" cy="494" rx="6" ry="3.5" fill="#e07a6a" opacity=".5"/><ellipse cx="750" cy="494" rx="6" ry="3.5" fill="#e07a6a" opacity=".5"/>
+      <path d="M724 496 q7 7 14 0" fill="#7a2a20" stroke="#24150f" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- ========== TALL FAWN DOG, sitting ========== -->
+    <g>
+      <path class="tail" d="M672 650 Q700 650 708 628" fill="none" stroke="#c98a4b" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="640" cy="642" rx="42" ry="28" fill="#c98a4b"/>
+      <path d="M608 540 Q640 524 672 540 L678 628 Q640 640 602 628Z" fill="url(#fairN)"/>
+      <rect x="614" y="602" width="14" height="66" rx="7" fill="#c98a4b"/>
+      <rect x="652" y="602" width="14" height="66" rx="7" fill="#c98a4b"/>
+      <ellipse cx="620" cy="668" rx="11" ry="6" fill="#b97a3d"/><ellipse cx="660" cy="668" rx="11" ry="6" fill="#b97a3d"/>
+      <path d="M618 516 L662 516 L668 548 L612 548Z" fill="#c98a4b"/>
+      <path d="M614 538 Q640 552 666 538" fill="none" stroke="#d1343f" stroke-width="7" stroke-linecap="round"/>
+      <!-- head -->
+      <path d="M614 478 Q600 452 616 444 Q632 454 630 474Z" fill="#b97a3d"/>
+      <path d="M666 478 Q680 452 664 444 Q648 454 650 474Z" fill="#b97a3d"/>
+      <ellipse cx="640" cy="492" rx="30" ry="30" fill="#cf9254"/>
+      <path d="M625 498 Q640 538 655 498Z" fill="#e0ad78"/>
+      <ellipse cx="640" cy="520" rx="7.5" ry="5.5" fill="#3b2416"/>
+      <path d="M635 527 q5 4 10 0" fill="none" stroke="#3b2416" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="628" cy="490" r="5.5" fill="#fff8ec"/><circle cx="652" cy="490" r="5.5" fill="#fff8ec"/>
+      <circle cx="628" cy="491" r="3.6" fill="#3b2416"/><circle cx="652" cy="491" r="3.6" fill="#3b2416"/>
+      <path d="M622 480 q6 -4 11 -1 M647 479 q6 -3 11 1" fill="none" stroke="#a4692f" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+
+    <!-- ========== MUM (kneeling) holding the baby ========== -->
+    <g class="breath">
+      <path d="M796 428 Q790 376 838 372 Q886 374 882 430 L894 566 Q872 576 862 546 L814 546 Q802 576 780 566Z" fill="#1c1310"/>
+      <path d="M778 602 Q836 590 902 608 L908 666 L862 668 L852 640 L804 640 L798 668 L770 666Z" fill="#4a5a78"/>
+      <ellipse cx="784" cy="668" rx="20" ry="9" fill="#f2efe8"/><ellipse cx="892" cy="668" rx="20" ry="9" fill="#f2efe8"/>
+      <path d="M790 488 Q838 468 886 488 L898 610 Q838 626 776 610Z" fill="url(#fairM)"/>
+      <rect x="776" y="600" width="122" height="13" rx="6" fill="url(#ribM)"/>
+      <rect x="820" y="462" width="36" height="28" rx="9" fill="url(#ribM)"/>
+      <circle cx="838" cy="436" r="40" fill="#c89068"/>
+      <path d="M798 440 Q796 392 838 388 Q874 390 880 436 Q868 404 838 404 Q812 406 798 440Z" fill="#1c1310"/>
+      <path d="M798 432 Q788 480 802 506 L812 470Z M878 432 Q888 480 874 506 L864 470Z" fill="#1c1310"/>
+      <path d="M816 396 Q838 384 866 400 Q846 400 826 412Z" fill="#1c1310"/>
+      <path d="M816 422 q8 -5 15 0 M845 422 q8 -5 15 0" fill="none" stroke="#1c1310" stroke-width="3" stroke-linecap="round"/>
+      <path class="blink" d="M818 434 q6 -6 12 0 M846 434 q6 -6 12 0" fill="none" stroke="#1c1310" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="814" cy="448" rx="7" ry="4" fill="#e07a6a" opacity=".5"/><ellipse cx="862" cy="448" rx="7" ry="4" fill="#e07a6a" opacity=".5"/>
+      <path d="M824 450 Q838 466 852 450Z" fill="#fff" stroke="#7a2a20" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M792 494 Q770 540 796 572 L820 566 Q800 540 808 506Z" fill="url(#fairM)"/>
+      <path d="M884 494 Q902 540 868 574 L852 562 Q874 536 870 506Z" fill="url(#fairM)"/>
+      <g transform="translate(836 548) scale(1.2) translate(-832 -540)">
+      <!-- baby bundle -->
+      <ellipse cx="836" cy="552" rx="44" ry="26" fill="url(#fairN)"/>
+      <ellipse cx="836" cy="552" rx="44" ry="26" fill="none" stroke="#141d36" stroke-width="3"/>
+      <circle cx="808" cy="532" r="20" fill="#c99470"/>
+      <path d="M788 528 Q788 506 808 506 Q828 506 828 528 Q818 520 808 520 Q798 520 788 528Z" fill="#b3263a"/>
+      <rect x="787" y="522" width="42" height="8" rx="4" fill="#f6ead2"/>
+      <circle cx="808" cy="502" r="7" fill="#f6ead2"/>
+      <path class="blink" d="M800 536 q3 -3 6 0 M811 536 q3 -3 6 0" fill="none" stroke="#24150f" stroke-width="2" stroke-linecap="round"/>
+      <path d="M805 543 q3 3 6 0" fill="none" stroke="#7a2a20" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="797" cy="542" rx="4" ry="2.5" fill="#e07a6a" opacity=".55"/><ellipse cx="819" cy="542" rx="4" ry="2.5" fill="#e07a6a" opacity=".55"/>
+      </g>
+      <!-- arms cradling -->
+      <ellipse cx="826" cy="588" rx="13" ry="9" fill="#c89068"/><ellipse cx="878" cy="574" rx="12" ry="10" fill="#c89068"/>
     </g>
   </svg>
   </div>
 
   <article class="card">
     <div class="knit" aria-hidden="true"></div>
-    <h1>Christmas by the Fire</h1>
-    <p class="sub">Cocoa, carols, cookies and a crackling fire.<br>Come get cozy with us.</p>
+    <h1>Christmas with Friends</h1>
+    <p class="sub">Come over, catch up and relax with us.</p>
     <div class="details" id="details"></div>
-    <ul class="bring" aria-label="Dress code and plan">
-      <li>Wear your ugliest sweater</li>
-      <li>Hot cocoa bar</li>
-      <li>Carols by the fire</li>
+    <ul class="bring" aria-label="The plan">
+      <li>Secret Santa</li>
+      <li>Cheese board</li>
+      <li>Beer &amp; green tea</li>
+      <li>Snacks</li>
+      <li>Lots of relaxing</li>
     </ul>
     <p class="from">With love, from all of us</p>
-    <p class="names">The Soods, the little ones, Cindy &amp; Bella</p>
+    <p class="names">Nomi, Zoyi and the Sood&rsquo;s &amp; Dhillon&rsquo;s</p>
   </article>
 </main>
 
@@ -488,8 +523,8 @@
 <script>
 /* ===== Party details: fill these in. Empty ones show "coming soon". ===== */
 const PARTY = {
-  when:  '',   // e.g. 'Fri, 25 December'
-  time:  '',   // e.g. '6 pm onwards'
+  when:  'Friday, 25 December',
+  time:  '11 am onwards',
   where: '',   // e.g. 'Our place'
   rsvp:  ''    // e.g. 'Reply on WhatsApp'
 };
@@ -549,7 +584,7 @@ const PARTY = {
     }
   });
   // ornaments
-  [[-30,300,'#b3263a'],[40,290,'#f3c14b'],[-60,400,'#2a6ea0'],[60,390,'#b3263a'],[0,470,'#f3c14b'],[-90,480,'#f6ead2'],[90,470,'#2a6ea0']]
+  [[-30,300,'#b3263a'],[40,290,'#f3c14b'],[-60,400,'#2a6ea0'],[60,390,'#b3263a'],[0,470,'#f3c14b'],[90,470,'#2a6ea0']]
     .forEach(([x,y,c]) => { mk('circle',{cx:x,cy:y,r:9,fill:c},tl); mk('circle',{cx:x-3,cy:y-3,r:2.5,fill:'#fff',opacity:.7},tl); });
   // window snow
   const ws = document.getElementById('winSnow');
