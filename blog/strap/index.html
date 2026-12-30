@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K71K5101R8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-K71K5101R8');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<title>My own app for a WHOOP band · Saurav Sood</title>
+<meta name="description" content="Strap is a free web app that reads a WHOOP 5.0 band straight from an iPhone browser. How it connects, the mistakes along the way, and what it still can't do.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Gochi+Hand&family=Instrument+Sans:wght@400;600&family=Martian+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261111">
+<link rel="stylesheet" href="../assets/blog.css?v=20261111c">
+<link rel="stylesheet" href="../assets/story.css?v=20261121">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-band" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M9 7V3h6v4M9 17v4h6v-4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9h-3.5a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3H9.5M12 7.5v1.5M12 15v1.5"/></symbol>
+  <symbol id="i-spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 4v5h-5"/></symbol>
+  <symbol id="i-bt" viewBox="0 0 24 24"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4-1A4.5 4.5 0 0 0 7 18z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M5 12h4l1.5-2.5 2 5 1.5-2.5H19"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.5" r=".8" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+  <symbol id="i-dial" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-nope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></symbol>
+  <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11l4.5 1a2 2 0 0 1 1.5 2.3L17 20H9.5L6 15.5a1.5 1.5 0 0 1 2.3-1.9L9 14.5"/></symbol>
+</svg>
+<main class="court">
+  <header class="topbar">
+    <a class="wordmark" href="../../"><span class="dot" aria-hidden="true"></span>sauravsood.com</a>
+    <ul class="nav">
+      <li><a href="../../#life">Life</a></li>
+      <li><a href="../../blog/">Blog</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+    </ul>
+    <button class="lights" id="lights" type="button" aria-pressed="false">Lights on</button>
+  </header>
+
+  <article>
+    <header class="zone page-head post-head">
+      <p class="eyebrow">Blog · December 2026 · Lab</p>
+      <h1>My own app for a WHOOP band</h1>
+      <p class="lede">Strap is a free web page that reads a WHOOP 5.0 band straight from an iPhone browser. I built it over two days, 29 and 30 December, and it&rsquo;s still changing.</p>
+      <a class="try-it" href="https://whoop.sauravsood.com/#sample">See it with sample data <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="zone story">
+      <figure class="scene">
+        <svg viewBox="0 0 640 300" role="img" aria-label="Drawing: a band on a wrist talks over Bluetooth to an iPhone running a browser; the phone keeps a copy in a private cloud database">
+          <g fill="none" stroke="#142238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M40 150c0-30 30-46 70-46h60v92h-60c-40 0-70-16-70-46z" fill="#f3d6bd"/>
+            <rect x="96" y="104" width="30" height="92" fill="#142238"/>
+            <rect x="88" y="124" width="46" height="52" rx="10" fill="#2a3a52"/>
+            <path d="M98 150h8l4-8 6 16 4-8h8" stroke="#d8f03c" stroke-width="3"/>
+            <path d="M176 120c22 16 22 44 0 60M196 106c32 24 32 64 0 88" stroke="#2f5f93" stroke-dasharray="2 10"/>
+            <rect x="270" y="50" width="110" height="210" rx="20" fill="#fff"/>
+            <path d="M310 66h30"/>
+            <rect x="284" y="82" width="82" height="150" rx="6" fill="#1d2530"/>
+            <circle cx="304" cy="118" r="14" stroke="#7aa6c4"/><circle cx="346" cy="118" r="14" stroke="#ff5a4a"/>
+            <path d="M296 170h54M296 186h40M296 202h48" stroke="#5c6878" stroke-width="3"/>
+            <path d="M400 150c40 0 60-20 100-30" stroke-dasharray="2 10"/>
+            <path d="M520 128c-30 0-30-44 2-42 7-30 54-32 62-5 32-7 46 34 16 47z" fill="#bcd6f4"/>
+            <rect x="540" y="96" width="34" height="26" rx="4" fill="#d8f03c"/>
+            <path d="M546 96v-6a11 11 0 0 1 22 0v6"/>
+          </g>
+          <g font-family="Gochi Hand, cursive" font-size="21" fill="#142238" text-anchor="middle">
+            <text x="110" y="232">the band</text>
+            <text x="325" y="288">a free browser</text>
+            <text x="560" y="176">private backup</text>
+          </g>
+          <text x="196" y="88" font-family="Martian Mono, monospace" font-size="13" fill="#142238" text-anchor="middle">Bluetooth</text>
+        </svg>
+        <figcaption>The band talks to a web page, and the page keeps a private copy in the cloud</figcaption>
+      </figure>
+
+      <div class="chapter" id="chapter-1">
+        <span class="chapter-no">Chapter 1</span>
+        <h2>The band without the app</h2>
+        <ul class="beats">
+          <li class="beat"><span class="sticker sun"><svg><use href="#i-band"/></svg></span><p>I wanted to use my WHOOP 5.0 band with an app of my own on the iPhone.</p></li>
+          <li class="beat"><span class="sticker coral"><svg><use href="#i-coin"/></svg></span><p>I didn&rsquo;t want to pay $100 a year for an Apple developer account, or buy any extra hardware to sit between the band and the phone.</p></li>
+          <li class="beat"><span class="sticker chalk"><svg><use href="#i-spin"/></svg></span><p>I tried the open-source apps first. One of them sat on &quot;Connecting&quot; and never got further.</p></li>
+        </ul>
+      </div>
+
+      <div class="chapter" id="chapter-2">
+        <span class="chapter-no">Chapter 2</span>
+        <h2>A web page with Bluetooth</h2>
+        <ul class="beats">
+          <li class="beat"><span class="sticker sky"><svg><use href="#i-bt"/></svg></span><p>Safari on the iPhone can&rsquo;t talk to Bluetooth devices. Bluefy, a free iPhone browser, can. So the app is a plain web page that runs inside Bluefy.</p></li>
+          <li class="beat"><span class="sticker mint"><svg><use href="#i-cloud"/></svg></span><p>The page is hosted on Cloudflare Pages. Readings stay on the phone, and a private Cloudflare D1 database keeps a backup copy.</p></li>
+        </ul>
+      </div>
+
+      <div class="chapter" id="chapter-3">
+        <span class="chapter-no">Chapter 3</span>
+        <h2>The first connection dropped</h2>
+        <ul class="beats">
+          <li class="beat"><span class="sticker coral"><svg><use href="#i-lock"/></svg></span><p><span class="err">The band hung up a moment after connecting</span><span class="step"><span class="tag cause">Cause</span>The page asked for protected data before the band was paired, and the band dropped the link.</span><span class="step"><span class="tag fix">Fix</span>Start with plain heart rate, which the band shares without pairing. Ask for the rest only when I tap to unlock it.</span></p></li>
+        </ul>
+      </div>
+
+      <div class="photo-grid">
+        <figure class="photo screen tilt-l">
+          <button class="frame" type="button" data-src="photos/01.jpg" aria-label="Open screenshot: home screen">
+            <img src="photos/01.jpg" alt="Strap home screen with sleep, recovery and strain rings, marked as sample data" loading="lazy">
+          </button>
+          <figcaption>The home screen, with invented numbers</figcaption>
+        </figure>
+        <figure class="photo screen tilt-r">
+          <button class="frame" type="button" data-src="photos/02.jpg" aria-label="Open screenshot: sleep">
+            <img src="photos/02.jpg" alt="Sleep performance ring at 81% with four parts underneath" loading="lazy">
+          </button>
+          <figcaption>Sleep, broken into four parts</figcaption>
+        </figure>
+        <figure class="photo screen tilt-l">
+          <button class="frame" type="button" data-src="photos/03.jpg" aria-label="Open screenshot: trends">
+            <img src="photos/03.jpg" alt="A week of strain and recovery on a line chart, with a weekly report below" loading="lazy">
+          </button>
+          <figcaption>A week of strain and recovery</figcaption>
+        </figure>
+      </div>
+
+      <div class="chapter" id="chapter-4">
+        <span class="chapter-no">Chapter 4</span>
+        <h2>338 batches I said I had</h2>
+        <ul class="beats">
+          <li class="beat"><span class="sticker coral"><svg><use href="#i-warn"/></svg></span><p>The band keeps its own history in batches and clears each one once the phone says it&rsquo;s safe. An early version told the band 338 batches were stored when nothing had been saved.</p></li>
+          <li class="beat"><span class="sticker chalk"><svg><use href="#i-stack"/></svg></span><p>The batches I could read later held only the band&rsquo;s own logs, so I probably lost no health data. I can&rsquo;t prove that, though.</p></li>
+          <li class="beat"><span class="sticker mint"><svg><use href="#i-check"/></svg></span><p>Now a batch is confirmed to the band only after the phone has saved it and the database has confirmed it holds the same data.</p></li>
+        </ul>
+      </div>
+
+      <div class="chapter" id="chapter-5">
+        <span class="chapter-no">Chapter 5</span>
+        <h2>Logs, but no health data</h2>
+        <ul class="beats">
+          <li class="beat"><span class="sticker sky"><svg><use href="#i-scroll"/></svg></span><p>For a while the band sent back only logs. There was no heart rate history at all.</p></li>
+          <li class="beat"><span class="sticker sun"><svg><use href="#i-clock"/></svg></span><p>The likely cause was a wrong clock on the band. Health records began the minute the app set the time.</p></li>
+        </ul>
+      </div>
+
+      <figure class="scene tilt-r">
+        <svg viewBox="0 0 640 240" role="img" aria-label="Drawing: a moon over a band that records all night with the phone browser closed, then a sun and the phone catching up in about five minutes">
+          <g fill="none" stroke="#142238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M120 70a34 34 0 1 1-40 44 28 28 0 0 0 40-44z" fill="#ffd44a"/>
+            <rect x="70" y="150" width="56" height="44" rx="10" fill="#2a3a52"/>
+            <path d="M80 172h8l4-8 6 16 4-8h14" stroke="#d8f03c" stroke-width="3"/>
+            <path d="M150 172h300" stroke-dasharray="2 10"/>
+            <circle cx="540" cy="80" r="22" fill="#ffd44a"/>
+            <path d="M540 44v-12M540 128v-12M504 80h-12M588 80h-12M515 55l-8-8M565 55l8-8"/>
+            <rect x="490" y="130" width="60" height="96" rx="12" fill="#fff"/>
+            <rect x="499" y="146" width="42" height="64" rx="4" fill="#1d2530"/>
+            <path d="M507 196l8-10 8 6 10-16" stroke="#d8f03c" stroke-width="3"/>
+          </g>
+          <g font-family="Gochi Hand, cursive" font-size="21" fill="#142238" text-anchor="middle">
+            <text x="300" y="160">about one record a second</text>
+            <text x="300" y="206">browser closed</text>
+            <text x="470" y="110" text-anchor="end">caught up in ~5 min</text>
+          </g>
+        </svg>
+        <figcaption>The band records the night on its own, and the page catches up in the morning</figcaption>
+      </figure>
+
+      <div class="chapter" id="chapter-6">
+        <span class="chapter-no">Chapter 6</span>
+        <h2>A whole night</h2>
+        <ul class="beats">
+          <li class="beat"><span class="sticker sky"><svg><use href="#i-moon"/></svg></span><p>Then it worked. The band recorded all night, about one record a second, with the browser closed.</p></li>
+          <li class="beat"><span class="sticker sun"><svg><use href="#i-sun"/></svg></span><p>The next morning I opened the page and it caught up with the whole night in about five minutes.</p></li>
+        </ul>
+      </div>
+
+      <div class="chapter" id="chapter-7">
+        <span class="chapter-no">Chapter 7</span>
+        <h2>Scores are my estimates</h2>
+        <ul class="beats">
+          <li class="beat"><span class="sticker chalk"><svg><use href="#i-dial"/></svg></span><p>WHOOP publishes which inputs it uses and the scales it shows, but not its formulas. So recovery, strain, sleep, stress and body age in Strap are my own estimates built from those published pieces.</p></li>
+          <li class="beat"><span class="sticker mint"><svg><use href="#i-moon"/></svg></span><p>The sleep stages come from a small model that was right 68% of the time against sleep-lab recordings. I haven&rsquo;t tested it on this band yet.</p></li>
+          <li class="beat"><span class="sticker sky"><svg><use href="#i-eye"/></svg></span><p>I used Gemini as a second reviewer. Its points were checked before anything changed, and some of them turned out to be wrong.</p></li>
+        </ul>
+      </div>
+
+      <div class="chapter" id="chapter-8">
+        <span class="chapter-no">Chapter 8</span>
+        <h2>What it can&rsquo;t do</h2>
+        <ul class="beats">
+          <li class="beat"><span class="sticker coral"><svg><use href="#i-nope"/></svg></span><p>A closed page can&rsquo;t sync in the background. It relies on the band&rsquo;s own memory and catches up when I open it.</p></li>
+          <li class="beat"><span class="sticker chalk"><svg><use href="#i-heart"/></svg></span><p>There&rsquo;s no blood oxygen, ECG, blood pressure, vibrating alarm or notifications.</p></li>
+          <li class="beat"><span class="sticker sun"><svg><use href="#i-tap"/></svg></span><p>Connecting without a tap is something I&rsquo;m still trying to prove.</p></li>
+        </ul>
+      </div>
+
+      <p class="hand">Strap is an independent project. It isn&rsquo;t made by or affiliated with WHOOP, and nothing in it is medical advice.</p>
+    </section>
+
+    <footer class="zone post-sign">
+      <p class="hand sign">My band, my page</p>
+      <a class="try-it" href="https://whoop.sauravsood.com/#sample">Try the sample view <span aria-hidden="true">↗</span></a>
+      <a class="try-it" href="https://github.com/sauravsood/whoop">Read the code <span aria-hidden="true">↗</span></a>
+    </footer>
+  </article>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <img id="lightbox-img" alt="">
+  <form method="dialog"><button class="toy" type="submit">Close</button></form>
+</dialog>
+
+<footer class="foot">
+  <span>© 2026 Saurav Sood</span>
+  <ul><li><a href="../../blog/">All posts</a></li><li><a href="../../lab/">Lab</a></li><li><a href="../../">Back to centre court</a></li></ul>
+</footer>
+<script src="../../assets/js/site.js"></script>
+<script src="../assets/blog.js"></script>
+  <script src="https://kids.sauravsood.com/feedback/bubble.js" data-color="#d8f03c" data-ink="#142238" data-accent="#2f5f93" defer></script>
+</body>
+</html>
